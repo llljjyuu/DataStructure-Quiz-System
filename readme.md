@@ -16,8 +16,16 @@
 
 **1. 建立並啟動虛擬環境**
 ```bash
-python -m venv venv
-# Windows 系統啟動指令：
-.\venv\Scripts\activate
+# 1. 建立一個乾淨的環境 (避免套件衝突)
+python -m venv .venv
+# 2. 啟動環境
+.\.venv\Scripts\Activate.ps1
+# 3. 安裝所有需要的工具
+python -m pip install -r requirements.txt
+# 4. 初始化資料庫
+python manage.py migrate
+# 5. 啟動網站
+python manage.py runserver
+
 # Mac/Linux 系統啟動指令：
 source venv/bin/activate
